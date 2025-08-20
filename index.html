@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Khushi — Student Details</title>
+
+  <style>
+    /* Base look: pink background, black text */
+    :root {
+      --pink: #ffc0cb;
+      --ink: #000000;
+      --card: #ffffff;
+      --border: #e5e7eb;
+      --success-bg: #d4edda;
+      --success-text: #155724;
+      --success-border: #c3e6cb;
+      --danger-text: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--pink);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height: 1.4;
+    }
+
+    .wrap {
+      max-width: 840px;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #000; /* “khushi” in black */
+      letter-spacing: .5px;
+    }
+    header p { margin: 0; opacity: .9; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.08);
+    }
+
+    .success {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+      border-radius: 10px;
+      font-weight: 600;
+    }
+    .success.show { display: block; }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    /* Full-width rows */
+    .row-2 { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      font-size: .95rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      background: #fff;
+      color: #000;
+      outline: none;
+    }
+    textarea { min-height: 90px; resize: vertical; }
+
+    .hint {
+      font-size: .8rem;
+      opacity: .75;
+      margin-top: 4px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      grid-column: 1 / -1;
+      margin-top: 4px;
+    }
+
+    button {
+      border: 1px solid var(--border);
+      background: #000;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    button.secondary {
+      background: #fff;
+      color: #000;
+    }
+
+    /* Basic responsiveness */
+    @media (max-width: 700px) {
+      form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>khushi</h1>
+      <p>Student Details Form</p>
+    </header>
+
+    <div class="card">
+      <!-- Green success message -->
+      <p id="successMsg" class="success" role="status" aria-live="polite" tabindex="-1">
+        ✅ Student details submitted successfully!
+      </p>
+
+      <form id="studentForm" novalidate>
+        <!-- Student info -->
+        <div>
+          <label for="fullName">Full Name *</label>
+          <input id="fullName" name="fullName" type="text" required placeholder="e.g., Aanya Sharma" />
+        </div>
+
+        <div>
+          <label for="rollNo">Roll Number *</label>
+          <input id="rollNo" name="rollNo" type="text" required placeholder="e.g., 23A-019" />
+        </div>
+
+        <div>
+          <label for="classGrade">Class / Grade *</label>
+          <input id="classGrade" name="classGrade" type="text" required placeholder="e.g., 10-B" />
+        </div>
+
+        <div>
+          <label for="dob">Date of Birth *</label>
+          <input id="dob" name="dob" type="date" required />
+        </div>
+
+        <div>
+          <label for="gender">Gender *</label>
+          <select id="gender" name="gender" required>
+            <option value="" selected disabled>Choose…</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Non-binary</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="course">Course / Stream *</label>
+          <input id="course" name="course" type="text" required placeholder="e.g., Science" />
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <label for="email">Email *</label>
+          <input id="email" name="email" type="email" required placeholder="e.g., name@example.com" />
+        </div>
+
+        <div>
+          <label for="phone">Phone *</label>
+          <input id="phone" name="phone" type="tel" required placeholder="e.g., 9876543210" pattern="[0-9]{10}" />
+          <div class="hint">Enter 10 digits (India)</div>
+        </div>
+
+        <!-- Address -->
+        <div class="row-2">
+          <label for="address">Address *</label>
+          <textarea id="address" name="address" required placeholder="House No., Street, Area"></textarea>
+        </div>
+
+        <div>
+          <label for="city">City *</label>
+          <input id="city" name="city" type="text" required />
+        </div>
+
+        <div>
+          <label for="state">State *</label>
+          <input id="state" name="state" type="text" required />
+        </div>
+
+        <div>
+          <label for="pincode">Pincode *</label>
+          <input id="pincode" name="pincode" type="text" required pattern="[0-9]{6}" placeholder="6-digit PIN" />
+        </div>
+
+        <!-- Parent/Guardian -->
+        <div class="row-2">
+          <label for="guardian">Parent/Guardian Name *</label>
+          <input id="guardian" name="guardian" type="text" required />
+        </div>
+
+        <div class="row-2">
+          <label for="notes">Additional Notes</label>
+          <textarea id="notes" name="notes" placeholder="Any special notes…"></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="reset" class="secondary">Reset</button>
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Simple validation + green success message
+    const form = document.getElementById('studentForm');
+    const msg  = document.getElementById('successMsg');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // If any field is invalid, show native hints
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      // Show success message
+      msg.classList.add('show');
+      msg.focus();
+
+      // Reset form fields
+      form.reset();
+
+      // Auto-hide success message after 4 seconds
+      setTimeout(() => {
+        msg.classList.remove('show');
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
